@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>取声 · 视频音频提取</title>
+<meta name="description" content="从视频文件或媒体直链提取音轨，试听并下载 WAV。">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="bar"><a class="brand" href="./"><span class="mark" aria-hidden="true">♫</span> 取声</a><span class="header-note">在线视频音频提取</span></header>
+<main>
+<section class="hero">
+<div class="wave" aria-hidden="true"></div>
+<h1>把视频里的<span>声音</span>取出来<span class="period">。</span></h1>
+<p>粘贴媒体链接，或上传视频。提取音轨，试听后下载。</p>
+</section>
+<section class="panel" aria-label="音频提取工具">
+<div class="tabs" aria-label="选择来源"><button id="link-tab" type="button" aria-pressed="true">粘贴链接</button><button id="file-tab" type="button" aria-pressed="false">上传文件</button></div>
+<form id="form">
+<div id="link-pane"><label for="source">视频或音频链接</label><textarea id="source" rows="2" placeholder="粘贴媒体链接或包含链接的分享文案"></textarea><p class="hint">支持允许浏览器读取的媒体直链。抖音、快手分享页请先保存视频，再上传文件。</p></div>
+<div id="file-pane" hidden><label for="media" class="drop"><span aria-hidden="true">＋</span><strong>选择视频或音频文件</strong><small id="filename">例如 MP4、WebM、MP3、WAV · 最大 50 MB</small></label><input type="file" id="media" accept="video/*,audio/*,.mkv,.m4a"></div>
+<button id="submit" class="primary">提取音频</button>
+</form>
+<p id="status" role="status" aria-live="polite" hidden></p>
+<div id="result" hidden><div class="result-head"><strong>提取完成</strong><a id="download" class="download">下载 WAV</a></div><p id="metadata" class="hint"></p><audio id="player" controls preload="metadata"></audio></div>
+</section>
+<div class="notes"><p><strong>提取原始音轨</strong><span>背景音乐、人声和环境音会一起保留。</span></p><p><strong>在浏览器内处理</strong><span>本地文件无需上传到服务器。</span></p></div>
+</main>
+<footer>取声 · 请处理你有权使用的内容</footer>
+</body></html>
